@@ -1,0 +1,91 @@
+
+# Regressão Linear Simples – Análise, Diagnóstico e Predição
+```{r}
+
+# Importação dos dados
+dados <- read.csv("slr12.csv", sep = ";")
+print(dados)
+```
+
+```{r}
+# Estrutura do dataset
+cat("\nDimensões da base:\n")
+print(dim(dados))
+
+cat("\nPrimeiras linhas:\n")
+print(head(dados))
+```
+
+```{r}
+# Modelo de Regressão Linear
+
+
+modelo <- lm(CusInic ~ FrqAnual, data = dados)
+
+cat("\nModelo ajustado:\n")
+print(modelo)
+
+cat("\nResumo estatístico do modelo:\n")
+print(summary(modelo))
+
+```
+
+```{r}
+
+# Visualização do Ajuste
+
+plot(dados$FrqAnual, dados$CusInic,
+     main = "Relação entre Frequência Anual e Custo Inicial",
+     xlab = "Frequência Anual",
+     ylab = "Custo Inicial",
+     pch = 19,
+     col = "blue")
+
+abline(modelo, col = "red", lwd = 2)
+
+```
+
+```{r}
+# Predição com o modelo
+
+valr <- 1300  # frequência anual para prever
+prev <- predict(modelo, data.frame(FrqAnual = valr))
+
+cat("\nPrevisão:\n")
+cat(paste0("Para FrqAnual = ", valr, 
+           ", o Custo Inicial previsto é R$: ", round(prev, 2), "\n"))
+
+```
+
+```{r}
+# Intervalos de confiança e predições
+
+
+cat("\nIntervalo de confiança (média estimada):\n")
+print(predict(modelo, data.frame(FrqAnual = valr), interval = "confidence"))
+
+cat("\nIntervalo de predição (valor futuro individual):\n")
+print(predict(modelo, data.frame(FrqAnual = valr), interval = "prediction"))
+```
+
+```{r}
+
+# Diagnóstico do Modelo – Verificação dos Pressupostos
+
+par(mfrow=c(2,2))
+plot(modelo)
+
+# Retorna layout ao normal
+par(mfrow=c(1,1))
+
+```
+
+```{r}
+# Correlação entre as variáveis
+
+cat("\nCorrelação entre FrqAnual e CusInic:\n")
+print(cor(dados$FrqAnual, dados$CusInic))
+
+```
+
+
